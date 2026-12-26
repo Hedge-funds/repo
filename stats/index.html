@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Скачивания · FA8FKWV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c30;color:#eef5ff;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:850px;margin:auto;padding:40px 5%}a{color:#79e7cd;text-decoration:none}header{letter-spacing:2px;font-size:13px}h1{font-size:34px;letter-spacing:-1px;margin:24px 0 8px}p,small,footer{color:#aec1da}button,select{background:#203451;color:white;padding:10px 12px;border:0;border-radius:9px;font:inherit;cursor:pointer}button{float:right;color:#79e7cd;font-size:14px}section{background:#192942;border:1px solid #304360;padding:20px;border-radius:18px;margin:20px 0}.metric{display:inline-block;width:24%;vertical-align:top;color:#b8cce6;font-size:13px}.metric b{display:block;color:white;font-size:29px}.metric:last-child b{color:#79e7cd}h2{font-size:18px;margin:0 0 12px}.bar{display:inline-block;vertical-align:bottom;width:3.33%;height:100%;position:relative;border-bottom:2px solid #425877}.bar i{position:absolute;bottom:0;left:10%;width:80%;background:#79e7cd;border-radius:3px 3px 0 0}#chart{height:130px;background:repeating-linear-gradient(to top,transparent,transparent 31px,#2b405e 32px);margin:12px 0 6px}#info{font-size:14px;color:#79e7cd}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;color:#aec1da;font-weight:400}td,th{padding:12px 4px;border-bottom:1px solid #304360}td:first-child{overflow-wrap:anywhere;word-break:break-word}td:last-child,th:last-child{text-align:right}td:last-child{font-weight:bold;color:#79e7cd}select{max-width:100%}footer{font-size:13px}#status{font-size:13px} @media(max-width:540px){.metric{width:49%;margin-bottom:12px}table{font-size:13px}section{padding:12px}main{padding:24px 4%}}
+</style>
+<main><button id="refresh">Обновить</button><header><a href="../">← FA8FKWV</a> / CYDIA</header>
+<h1>Скачивания</h1><p id="status" role="status">Загрузка статистики…</p>
+<select id="filter" aria-label="Пакет"><option value="">Все пакеты</option></select>
+<section id="cards"></section>
+<section><h2>Последние 30 дней</h2><div id="chart"></div><small id="end" style="float:right"></small><small id="start"></small><div id="info"></div></section>
+<section><h2>Пакеты и версии</h2><table><thead><tr><th>Пакет</th><th>Версия</th><th>Всего</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer>Учитываются успешные ответы на запросы .deb через адрес Cloudflare с момента подключения. Повторы и автоматические запросы возможны. Установки и уникальные пользователи не определяются. Даты по UTC. Старый источник GitHub Pages в счётчик не входит.</footer></main>
+<script>
+var data, busy=false;
+function el(id){return document.getElementById(id)}
+function add(parent,tag,str){var e=document.createElement(tag);e.textContent=str||'';parent.appendChild(e);return e}
+function day(i){return new Date(Date.now()-86400000*i).toISOString().slice(0,10)}
+function draw(){
+ var chosen=el('filter').value,items={},names={},counts={},tot=[0,0,0,0],max=1;
+ function item(p){var k=p.package+'@'+p.version;if(!items[k])items[k]={id:p.package,v:p.version,n:0};return items[k]}
+ data.packages.forEach(function(p){names[p.package]=p.name;item(p)});
+ data.results.forEach(function(p){item(p).n+=p.downloads;if(chosen&&p.package!==chosen)return;counts[p.day]=(counts[p.day]||0)+p.downloads;tot[3]+=p.downloads});
+ for(var i=0;i<30;i++){var n=counts[day(i)]||0;max=Math.max(n,max);tot[2]+=n;if(i<7)tot[1]+=n;if(!i)tot[0]=n}
+ el('cards').textContent='';['Сегодня','7 дней','30 дней','Всё время'].forEach(function(t,j){var a=add(el('cards'),'div',t);a.className='metric';add(a,'b',String(tot[j]))});
+ el('chart').textContent='';el('info').textContent=tot[2]?'Выберите день на графике':'За этот период скачиваний пока нет';
+ for(var j=29;j>=0;j--){var b=add(el('chart'),'span'),v=counts[day(j)]||0;b.className='bar';b.title=day(j)+' · '+v;b.onclick=b.onmouseover=function(){el('info').textContent=this.title};add(b,'i').style.height=(100*v/max)+'%'}
+ el('start').textContent=day(29);el('end').textContent=day(0);el('rows').textContent='';
+ Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){return b.n-a.n}).forEach(function(p){if(chosen&&chosen!==p.id)return;var tr=add(el('rows'),'tr');[names[p.id]||p.id,p.v,String(p.n)].forEach(function(x){add(tr,'td',x)})});
+}
+function load(){if(busy)return;busy=true;var r=new XMLHttpRequest();r.open('GET','https://fa8fkwv-repo.cydia-stats.workers.dev/stats.json');r.timeout=15000;
+ function fail(){busy=false;el('status').textContent='Не удалось обновить данные. Проверьте доступ к workers.dev.'}
+ r.onerror=r.ontimeout=fail;r.onload=function(){busy=false;if(r.status!==200)return fail();try{data=JSON.parse(r.responseText);var f=el('filter'),old=f.value,seen={};f.options.length=1;data.packages.concat(data.results).forEach(function(p){if(!seen[p.package])f.add(new Option(p.name||p.package,p.package));seen[p.package]=1});f.value=old;draw();el('status').textContent='Обновлено '+new Date().toLocaleTimeString()+' · автообновление каждую минуту'}catch(e){fail()}};r.send()}
+el('refresh').onclick=load;el('filter').onchange=function(){if(data)draw()};load();setInterval(function(){if(!document.hidden)load()},60000)
+</script></html>
