@@ -1,0 +1,51 @@
+Package: com.fa8fkwv.fileprovidersandboxfix
+Version: 1.0.0
+Architecture: iphoneos-arm
+Maintainer: FA8FKWV
+Installed-Size: 72
+Depends: mobilesubstrate
+Filename: debs/com.fa8fkwv.fileprovidersandboxfix_1.0.0_iphoneos-arm.deb
+Size: 2324
+MD5sum: 7b8540a1331c2e3fb5e7f4676a471f93
+SHA1: ca349c4273bc23a83ed58cb2202adc315c4bddfb
+SHA256: dec642882d9f99c32aeed1c060fa96667e8a718de5832bd7f4c15f346c509644
+Section: Tweaks
+Description: Fixes PlugInKit error 45 (ENOTSUP) in com.apple.UIKit.fileprovider.default on iOS 9.3.5 (Carbon)
+Author: FA8FKWV
+Name: FileProviderSandboxFix
+
+Package: com.fa8fkwv.nsurlsession-recovery
+Version: 0.0.1
+Architecture: iphoneos-arm
+Maintainer: FA8FKWV
+Installed-Size: 72
+Depends: mobilesubstrate
+Filename: debs/com.fa8fkwv.nsurlsession-recovery_0.0.1_iphoneos-arm.deb
+Size: 3980
+MD5sum: be1c875d44a23a049f7f05008cf551d0
+SHA1: d635ac05433a86971569da6dbde9af0230cbb4b9
+SHA256: 45ba8af62bf1a61b685f15070abe335aed77b0993c2a1b7a028e7c76b992a862
+Section: Tweaks
+Description: Watchdog and recovery observer for nsurlsessiond stalls on iOS 9.3.5
+Author: FA8FKWV
+Name: NSURLSession Recovery
+
+Package: dev.fa8fkwv.modernweather
+Version: 1.0-1
+Architecture: iphoneos-arm
+Maintainer: FA8FKWV
+Installed-Size: 42840
+Depends: firmware (>= 9.0), uikittools
+Filename: debs/dev.fa8fkwv.modernweather_1.0-1_iphoneos-arm.deb
+Size: 20564316
+MD5sum: fa408a28567e588519e1ad9fae1932c4
+SHA1: 74e098d30dba5b75fe7f89cf600fdbe1d5f51762
+SHA256: 467ad0cbff394e4e29c76c90759851fc17b45e751c7f3546663b5dfb826e2287
+Section: Applications
+Homepage: https://github.com/Hedge-funds/ModernWeather
+Description: Weather forecasts and maps for iPad 2 on iOS 9
+ ARMv7 iPad app, English and Russian. Repackaged from the original 1.0 IPA.
+ Remove the IPA version before installing. A separate backup of app data is recommended.
+Author: FA8FKWV
+Name: ModernWeather
+

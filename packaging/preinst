@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+for p in /var/mobile/Containers/Bundle/Application/*/ModernWeather.app /var/containers/Bundle/Application/*/ModernWeather.app; do
+ if [ -d "$p" ]; then
+  echo 'ModernWeather IPA already installed. Back up your app data and remove the IPA first.' >&2
+  exit 1
+ fi
+done

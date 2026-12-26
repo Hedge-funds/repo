@@ -1,0 +1,13 @@
+Package: dev.fa8fkwv.modernweather
+Name: ModernWeather
+Version: 1.0-1
+Architecture: iphoneos-arm
+Author: FA8FKWV
+Maintainer: FA8FKWV
+Section: Applications
+Depends: firmware (>= 9.0), uikittools
+Homepage: https://github.com/Hedge-funds/ModernWeather
+Description: Weather forecasts and maps for iPad 2 on iOS 9
+ ARMv7 iPad app, English and Russian. Repackaged from the original 1.0 IPA.
+ Remove the IPA version before installing. A separate backup of app data is recommended.
+Installed-Size: 42840

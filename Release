@@ -1,0 +1,24 @@
+Architectures: iphoneos-arm
+Codename: ios
+Components: main
+Date: Sat, 26 Dec 2026 20:08:50 +0000
+Description: FA8FKWV packages for iOS 9
+Label: FA8FKWV
+Origin: FA8FKWV
+Suite: stable
+MD5Sum:
+ 7d28634cb3e06ae8be84c0697623856b             1840 Packages
+ a5f49cdfc6cdc6ddf46226ecdc33e3fd             1031 Packages.bz2
+ 0def5ea1e34ee48148c078f28d1a50bc              927 Packages.gz
+SHA1:
+ 23925b5e7a70ee1573c1d8c231edb5f95447a750             1840 Packages
+ 7e027835c7ebf6697193805ec8addc5c5ffcb21f             1031 Packages.bz2
+ 6c183cba9398399d4659202b2061840145517aa2              927 Packages.gz
+SHA256:
+ 40307223577b64895e29e202fc0f10f5cb080bda1130fc4612a81eae01e702ae             1840 Packages
+ 58d82ad7cd381ee2ca906a40b560b42f2a634db5672331e48850649a1f0afb44             1031 Packages.bz2
+ a9af2a0a414a34b1ac7347fdeea8154a5310bcf8b34a94c26d3a8e98242cd561              927 Packages.gz
+SHA512:
+ 7493f77b0c74ccf73733bf42248782b69735c2dd21cf3cf61c420a414960e717b620156647b4305a337262fd729ed7af6057bc7256ce17e07dd0b05779c14d86             1840 Packages
+ cd0da9036178594a5334cec86a485b47ac7af9bd4d12210127da08c43d399142ea2f5cd21ecdd4462c017106a2d3f148d93ac9cafc03598b252c693691fd87d8             1031 Packages.bz2
+ 12e4d1b12ac67cf20421dea41be374ccd47f2df72ee447dedf7f3963c30ca2ef570fb1b745198de30b79bd3074fd7ebcf34d9d1c5490f8e29763da3bd9972da0              927 Packages.gz
