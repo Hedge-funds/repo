@@ -26,7 +26,7 @@ function draw(){
  el('start').textContent=day(29);el('end').textContent=day(0);el('rows').textContent='';
  Object.keys(items).map(function(k){return items[k]}).sort(function(a,b){return b.n-a.n}).forEach(function(p){if(chosen&&chosen!==p.id)return;var tr=add(el('rows'),'tr');[names[p.id]||p.id,p.v,String(p.n)].forEach(function(x){add(tr,'td',x)})});
 }
-function load(){if(busy)return;busy=true;var r=new XMLHttpRequest();r.open('GET','https://fa8fkwv-repo.cydia-stats.workers.dev/stats.json');r.timeout=15000;
+function load(){if(busy)return;busy=true;var r=new XMLHttpRequest();r.open('GET','https://cydia.fa8fkwv.workers.dev/stats.json');r.timeout=15000;
  function fail(){busy=false;el('status').textContent='Не удалось обновить данные. Проверьте доступ к workers.dev.'}
  r.onerror=r.ontimeout=fail;r.onload=function(){busy=false;if(r.status!==200)return fail();try{data=JSON.parse(r.responseText);var f=el('filter'),old=f.value,seen={};f.options.length=1;data.packages.concat(data.results).forEach(function(p){if(!seen[p.package])f.add(new Option(p.name||p.package,p.package));seen[p.package]=1});f.value=old;draw();el('status').textContent='Обновлено '+new Date().toLocaleTimeString()+' · автообновление каждую минуту'}catch(e){fail()}};r.send()}
 el('refresh').onclick=load;el('filter').onchange=function(){if(data)draw()};load();setInterval(function(){if(!document.hidden)load()},60000)

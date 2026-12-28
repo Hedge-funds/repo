@@ -1,5 +1,5 @@
 # FA8FKWV Cydia repository
-Add https://fa8fkwv-repo.cydia-stats.workers.dev/repo/ to Cydia Sources. Target device: jailbroken iPad 2, iOS 9.3.5.
+Add https://cydia.fa8fkwv.workers.dev/ to Cydia Sources. Target device: jailbroken iPad 2, iOS 9.3.5.
 
 Original GitHub releases from Hedge-funds: FileProviderSandboxFix v1.0.0 and NSURLSessionRecovery v0.0.4. ModernWeather 1.0 (build 126) repackaged for /Applications. The executable is unchanged. Avoid installing the IPA and DEB together.
 
