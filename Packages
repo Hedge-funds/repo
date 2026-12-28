@@ -15,18 +15,27 @@ Author: FA8FKWV
 Name: FileProviderSandboxFix
 
 Package: com.fa8fkwv.nsurlsession-recovery
-Version: 0.0.1
+Version: 0.0.4
 Architecture: iphoneos-arm
 Maintainer: FA8FKWV
-Installed-Size: 72
+Installed-Size: 140
 Depends: mobilesubstrate
-Filename: debs/com.fa8fkwv.nsurlsession-recovery_0.0.1_iphoneos-arm.deb
-Size: 3980
-MD5sum: be1c875d44a23a049f7f05008cf551d0
-SHA1: d635ac05433a86971569da6dbde9af0230cbb4b9
-SHA256: 45ba8af62bf1a61b685f15070abe335aed77b0993c2a1b7a028e7c76b992a862
+Filename: debs/com.fa8fkwv.nsurlsession-recovery_0.0.4_iphoneos-arm.deb
+Size: 8740
+MD5sum: 22796c9db3da6ff6d007a9a610279cc7
+SHA1: 21b1aa40b86d5c932150cd9bea7d7a2e6bcd62e7
+SHA256: 224fc660a1cd4e214db23619d3f9fb52cdc0cd3d3fd5de33ff4f81b7560cfdd5
 Section: Tweaks
-Description: Watchdog and recovery observer for nsurlsessiond stalls on iOS 9.3.5
+Description: Fixes iOS 9.3.5 app launch hangs, network stalls & respring Safe Mode
+ Automatic stability fix for iOS 9.3.5 devices. Prevents apps from hanging
+ on launch, recovers stuck background network sessions, and fixes the iOS 9
+ SpringBoard crash that sends your device into Safe Mode after a respring.
+ Uses 0% CPU and 0 RAM when idle — only activates when an issue happens.
+ .
+ RU: Автоматический фикс стабильности для iOS 9.3.5. Убирает зависания
+ сети и загрузок, спасает приложения от бесконечного запуска и исправляет
+ баг iOS 9, из-за которого SpringBoard вылетает в Safe Mode после респринга.
+ В простое не тратит CPU, RAM и батарею — срабатывает только при сбое.
 Author: FA8FKWV
 Name: NSURLSession Recovery
 

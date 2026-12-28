@@ -1,24 +1,24 @@
 Architectures: iphoneos-arm
 Codename: ios
 Components: main
-Date: Sat, 26 Dec 2026 20:08:50 +0000
+Date: Mon, 28 Dec 2026 12:28:07 +0000
 Description: FA8FKWV packages for iOS 9
 Label: FA8FKWV
 Origin: FA8FKWV
 Suite: stable
 MD5Sum:
- 7d28634cb3e06ae8be84c0697623856b             1840 Packages
- a5f49cdfc6cdc6ddf46226ecdc33e3fd             1031 Packages.bz2
- 0def5ea1e34ee48148c078f28d1a50bc              927 Packages.gz
+ 03bd66675547e60bd59c520903ec3ff2             2638 Packages
+ 78cb49ac659c865aa84a6e062c06d8f1             1458 Packages.bz2
+ c706bb58d0981c10b43bf82e938f8f9b             1428 Packages.gz
 SHA1:
- 23925b5e7a70ee1573c1d8c231edb5f95447a750             1840 Packages
- 7e027835c7ebf6697193805ec8addc5c5ffcb21f             1031 Packages.bz2
- 6c183cba9398399d4659202b2061840145517aa2              927 Packages.gz
+ 01274e37208dce9666421fd3a7cfa76403592750             2638 Packages
+ 2b76c297de21241adde26f18f4fbc6c3b0dda967             1458 Packages.bz2
+ 5bdb21061629608ca374929d543bfdc68ea04f0d             1428 Packages.gz
 SHA256:
- 40307223577b64895e29e202fc0f10f5cb080bda1130fc4612a81eae01e702ae             1840 Packages
- 58d82ad7cd381ee2ca906a40b560b42f2a634db5672331e48850649a1f0afb44             1031 Packages.bz2
- a9af2a0a414a34b1ac7347fdeea8154a5310bcf8b34a94c26d3a8e98242cd561              927 Packages.gz
+ 991dcc64a15c1f1d582ba81bfe84214ef0476e6e5811d00e35ecb0c992011439             2638 Packages
+ d4765437d3679122930d384c1fbd226bae7fe065d00f5419e217d59afc582fae             1458 Packages.bz2
+ 97f3e9d2fd8cbbb5b122499e1f8cd60370c2e40a38b1dca053ec0b8569c05916             1428 Packages.gz
 SHA512:
- 7493f77b0c74ccf73733bf42248782b69735c2dd21cf3cf61c420a414960e717b620156647b4305a337262fd729ed7af6057bc7256ce17e07dd0b05779c14d86             1840 Packages
- cd0da9036178594a5334cec86a485b47ac7af9bd4d12210127da08c43d399142ea2f5cd21ecdd4462c017106a2d3f148d93ac9cafc03598b252c693691fd87d8             1031 Packages.bz2
- 12e4d1b12ac67cf20421dea41be374ccd47f2df72ee447dedf7f3963c30ca2ef570fb1b745198de30b79bd3074fd7ebcf34d9d1c5490f8e29763da3bd9972da0              927 Packages.gz
+ e7300e15da57564e78057f9ff66dd9e5dfb56fcf9a8b38c08da1a81224adfaad2386407855a358614e28c1a7bc7ed932b214d82116ed8e5632c75435a0bcab1f             2638 Packages
+ e72d4ac5a5ce56dd75c0cefd4fc39e2beaca842954fdf3781add0cada6e65f5f5d541eaa5bed923a11a22e0bbbd6f62a9e8032a453849a87f5ffdb0703dcaae7             1458 Packages.bz2
+ ef0994f1b510f70f6dc82f4b0d837d285eae85eb55cd6a39e1e4c744a47ec2fdc60e105b90a0f98389aeec99d3ab7a6fa06455c9aec8ab5f913c784453e15f7f             1428 Packages.gz
