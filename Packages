@@ -10,7 +10,7 @@ MD5sum: 7b8540a1331c2e3fb5e7f4676a471f93
 SHA1: ca349c4273bc23a83ed58cb2202adc315c4bddfb
 SHA256: dec642882d9f99c32aeed1c060fa96667e8a718de5832bd7f4c15f346c509644
 Section: Tweaks
-Description: Fixes file and photo selection on iOS 9 (32-bit, Carbon)
+Description: Fixes errors when attaching photos and files on iOS 9 (32-bit, Carbon)
 Author: FA8FKWV
 Name: FileProviderSandboxFix
 Depiction: https://hedge-funds.github.io/repo/fileprovider.html
