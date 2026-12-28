@@ -38,6 +38,7 @@ Description: Fixes iOS 9.3.5 app launch hangs, network stalls & respring Safe Mo
  В простое не тратит CPU, RAM и батарею — срабатывает только при сбое.
 Author: FA8FKWV
 Name: NSURLSession Recovery
+Depiction: https://hedge-funds.github.io/repo/nsr-004.html
 
 Package: dev.fa8fkwv.modernweather
 Version: 1.0-1

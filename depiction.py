@@ -1,0 +1,30 @@
+from pathlib import Path
+from html import escape
+index = Path('Packages')
+blocks = index.read_text().split('\n\n')
+for i, block in enumerate(blocks):
+    if not block.startswith('Package: com.fa8fkwv.nsurlsession-recovery\n'):
+        continue
+    lines = block.splitlines()
+    version = next(s[9:] for s in lines if s.startswith('Version: '))
+    if version != '0.0.4':
+        continue
+    desc = block.split('\nDescription: ',1)[1].splitlines()
+    body = []
+    for line in desc[1:]:
+        if not line.startswith(' '):
+            break
+        body.append(line.strip())
+    en, ru = ' '.join(body).split(' . RU: ')
+    page = f"""<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSURLSession Recovery</title>
+<style>body{{margin:14px;font:15px/1.45 Helvetica,Arial;color:#252530;background:#fff}}
+h2{{font-size:16px;color:#235a92;margin:0}}p{{margin:5px 0 18px}}</style></head>
+<body><h2 lang="ru">Описание · {version}</h2><p lang="ru">{escape(ru)}</p>
+<h2>English</h2><p>{escape(en)}</p></body></html>
+"""
+    Path('nsr-004.html').write_bytes(page.encode('ascii','xmlcharrefreplace'))
+    blocks[i] += '\nDepiction: https://hedge-funds.github.io/repo/nsr-004.html'
+index.write_text('\n\n'.join(blocks))
