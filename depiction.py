@@ -5,7 +5,7 @@ blocks = index.read_text().split('\n\n')
 for i, block in enumerate(blocks):
     if block.startswith('Package: com.fa8fkwv.fileprovidersandboxfix\nVersion: 1.0.0\n'):
         import re
-        blocks[i] = re.sub(r'(?m)^Description: .*$', 'Description: Fixes file and photo selection on iOS 9.3.5 (Carbon)', block) + '\nDepiction: https://hedge-funds.github.io/repo/fileprovider.html'
+        blocks[i] = re.sub(r'(?m)^Description: .*$', 'Description: Fixes file and photo selection on iOS 9 (32-bit, Carbon)', block) + '\nDepiction: https://hedge-funds.github.io/repo/fileprovider.html'
         continue
     if not block.startswith('Package: com.fa8fkwv.nsurlsession-recovery\n'):
         continue
