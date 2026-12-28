@@ -10,9 +10,10 @@ MD5sum: 7b8540a1331c2e3fb5e7f4676a471f93
 SHA1: ca349c4273bc23a83ed58cb2202adc315c4bddfb
 SHA256: dec642882d9f99c32aeed1c060fa96667e8a718de5832bd7f4c15f346c509644
 Section: Tweaks
-Description: Fixes PlugInKit error 45 (ENOTSUP) in com.apple.UIKit.fileprovider.default on iOS 9.3.5 (Carbon)
+Description: Fixes file and photo selection on iOS 9.3.5 (Carbon)
 Author: FA8FKWV
 Name: FileProviderSandboxFix
+Depiction: https://hedge-funds.github.io/repo/fileprovider.html
 
 Package: com.fa8fkwv.nsurlsession-recovery
 Version: 0.0.4
