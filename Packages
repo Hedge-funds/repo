@@ -16,16 +16,16 @@ Name: FileProviderSandboxFix
 Depiction: https://hedge-funds.github.io/repo/fileprovider.html
 
 Package: com.fa8fkwv.nsurlsession-recovery
-Version: 0.0.4
+Version: 0.0.5
 Architecture: iphoneos-arm
 Maintainer: FA8FKWV
 Installed-Size: 140
 Depends: mobilesubstrate
-Filename: debs/com.fa8fkwv.nsurlsession-recovery_0.0.4_iphoneos-arm.deb
-Size: 8740
-MD5sum: 22796c9db3da6ff6d007a9a610279cc7
-SHA1: 21b1aa40b86d5c932150cd9bea7d7a2e6bcd62e7
-SHA256: 224fc660a1cd4e214db23619d3f9fb52cdc0cd3d3fd5de33ff4f81b7560cfdd5
+Filename: debs/com.fa8fkwv.nsurlsession-recovery_0.0.5_iphoneos-arm.deb
+Size: 8836
+MD5sum: 4bb0f4fd2860b92e10b43863f00ec1a6
+SHA1: d699761e7c433ec0545895df848734b00ef454a3
+SHA256: 024c2d6c9e1905058bddbf3ed849e534d7bc826afde8b6f036ef3362bc623df4
 Section: Tweaks
 Description: Fixes iOS 9.3.5 app launch hangs, network stalls & respring Safe Mode
  Automatic stability fix for iOS 9.3.5 devices. Prevents apps from hanging
@@ -39,7 +39,7 @@ Description: Fixes iOS 9.3.5 app launch hangs, network stalls & respring Safe Mo
  В простое не тратит CPU, RAM и батарею — срабатывает только при сбое.
 Author: FA8FKWV
 Name: NSURLSession Recovery
-Depiction: https://hedge-funds.github.io/repo/nsr-004.html
+Depiction: https://hedge-funds.github.io/repo/nsr-005.html
 
 Package: dev.fa8fkwv.modernweather
 Version: 1.0-1
