@@ -11,7 +11,7 @@ for i, block in enumerate(blocks):
         continue
     lines = block.splitlines()
     version = next(s[9:] for s in lines if s.startswith('Version: '))
-    if version != '0.0.5':
+    if version != '0.0.6':
         continue
     desc = block.split('\nDescription: ',1)[1].splitlines()
     body = []
@@ -26,9 +26,9 @@ for i, block in enumerate(blocks):
 <title>NSURLSession Recovery</title>
 <style>body{{margin:14px;font:15px/1.45 Helvetica,Arial;color:#252530;background:#fff}}
 h2{{font-size:16px;color:#235a92;margin:0}}p{{margin:5px 0 18px}}</style></head>
-<body><h2>Что нового в 0.0.5</h2><p>Если приложение зависло на заставке и завершилось через 12–45 секунд, твик теперь может проверить CoreTelephony, даже если система уже считала приложение открытым. После респринга отслеживание запусков начинается через 15 секунд вместо 60.</p><h2> lang="ru">Описание · {version}</h2><p lang="ru">{escape(ru)}</p>
-<h2>What’s new in 0.0.5</h2><p>Apps that stall on the splash screen and exit after 12–45 seconds can now trigger a CoreTelephony check even after a foreground event. Launch tracking starts 15 seconds after respring instead of 60.</p><h2>English</h2><p>{escape(en)}</p></body></html>
+<body><h2>Что нового в 0.0.6</h2><p>Теперь watchdog параллельно проверяет CommCenterClassic и containermanagerd за 8 секунд и перезапускает только службу, проверка которой превысила лимит. Между перезапусками каждой службы проходит минимум 60 секунд. Пауза между запросами сокращена с 60 до 25 секунд, ThrottleInterval — с 60 до 20 секунд.</p><h2 lang="ru">Описание · {version}</h2><p lang="ru">{escape(ru)}</p>
+<h2>What’s new in 0.0.6</h2><p>The watchdog now checks CommCenterClassic and containermanagerd in parallel with a shared 8-second timeout. Only a service whose check times out is restarted, with separate 60-second cooldowns. The trigger cooldown drops from 60 to 25 seconds and ThrottleInterval from 60 to 20 seconds.</p><h2>English</h2><p>{escape(en)}</p></body></html>
 """
-    Path('nsr-005.html').write_bytes(page.encode('ascii','xmlcharrefreplace'))
-    blocks[i] += '\nDepiction: https://hedge-funds.github.io/repo/nsr-005.html'
+    Path('nsr-006.html').write_bytes(page.encode('ascii','xmlcharrefreplace'))
+    blocks[i] += '\nDepiction: https://hedge-funds.github.io/repo/nsr-006.html'
 index.write_text('\n\n'.join(blocks))
