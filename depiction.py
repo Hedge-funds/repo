@@ -11,7 +11,7 @@ for i, block in enumerate(blocks):
         continue
     lines = block.splitlines()
     version = next(s[9:] for s in lines if s.startswith('Version: '))
-    if version != '0.0.6':
+    if version != '0.0.7':
         continue
     desc = block.split('\nDescription: ',1)[1].splitlines()
     body = []
@@ -26,9 +26,9 @@ for i, block in enumerate(blocks):
 <title>NSURLSession Recovery</title>
 <style>body{{margin:14px;font:15px/1.45 Helvetica,Arial;color:#252530;background:#fff}}
 h2{{font-size:16px;color:#235a92;margin:0}}p{{margin:5px 0 18px}}</style></head>
-<body><h2>Что нового в 0.0.6</h2><p>Теперь watchdog параллельно проверяет CommCenterClassic и containermanagerd за 8 секунд и перезапускает только службу, проверка которой превысила лимит. Между перезапусками каждой службы проходит минимум 60 секунд. Пауза между запросами сокращена с 60 до 25 секунд, ThrottleInterval — с 60 до 20 секунд.</p><h2 lang="ru">Описание · {version}</h2><p lang="ru">{escape(ru)}</p>
-<h2>What’s new in 0.0.6</h2><p>The watchdog now checks CommCenterClassic and containermanagerd in parallel with a shared 8-second timeout. Only a service whose check times out is restarted, with separate 60-second cooldowns. The trigger cooldown drops from 60 to 25 seconds and ThrottleInterval from 60 to 20 seconds.</p><h2>English</h2><p>{escape(en)}</p></body></html>
+<body><h2>Что нового в 0.0.7</h2><p>Защита от зависания на логотипе Apple при респринге. Если через 10 секунд после загрузки твика SpringBoard ещё не завершил applicationDidFinishLaunching:, фоновый таймер в отдельной очереди будит nsr-cc-watchdog, даже когда главный поток заблокирован.</p><p>Watchdog параллельно проверяет CommCenter / CommCenterClassic и containermanagerd. Он завершает процесс, только если его проверка не уложилась в 8 секунд и PID не изменился. Если обе службы отвечают вовремя, watchdog не трогает их и не прерывает связь. Это может помочь SpringBoard завершить запуск без SSH и перезагрузки.</p><h2 lang="ru">Описание · {version}</h2><p lang="ru">{escape(ru)}</p>
+<h2>What’s new in 0.0.7</h2><p>Respring recovery for stalls at the Apple logo. If SpringBoard has not returned from applicationDidFinishLaunching: 10 seconds after the tweak loads, a timer on a background queue wakes nsr-cc-watchdog even when the main thread is blocked.</p><p>The watchdog probes CommCenter / CommCenterClassic and containermanagerd in parallel. It terminates a process only if its check times out after 8 seconds and its PID has not changed. If both respond in time, the watchdog leaves them alone, avoiding unnecessary cellular drops. This can let SpringBoard finish launching without SSH or a reboot.</p><h2>English</h2><p>{escape(en)}</p></body></html>
 """
-    Path('nsr-006.html').write_bytes(page.encode('ascii','xmlcharrefreplace'))
-    blocks[i] += '\nDepiction: https://hedge-funds.github.io/repo/nsr-006.html'
+    Path('nsr-007.html').write_bytes(page.encode('ascii','xmlcharrefreplace'))
+    blocks[i] += '\nDepiction: https://hedge-funds.github.io/repo/nsr-007.html'
 index.write_text('\n\n'.join(blocks))
